@@ -1,0 +1,27 @@
+[package]
+name = "owsim-cache"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["parallel"]
+parallel = ["owsim-sim/parallel", "owsim-analytics/parallel"]
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+owsim-analytics = { workspace = true, default-features = false }
+owsim-domain.workspace = true
+owsim-sim = { workspace = true, default-features = false }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+chrono = { version = "0.4", default-features = false, features = ["wasmbind", "clock", "std", "serde"] }
+
+[dev-dependencies]
+tempfile.workspace = true
