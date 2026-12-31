@@ -12,6 +12,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 owsim-analytics = { workspace = true, default-features = false }
+owsim-battlepass.workspace = true
 owsim-cache = { workspace = true, default-features = false }
 owsim-domain.workspace = true
 owsim-sim = { workspace = true, default-features = false }

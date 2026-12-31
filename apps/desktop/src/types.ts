@@ -179,7 +179,127 @@ export interface WorkspaceState {
   auto_ban_top_4: boolean;
   overrides: OverrideSet;
   theme: "dark" | "light";
+  battle_pass?: BattlePassPlan;
 }
+
+export type MatchModePreset = "QuickPlay" | "Competitive" | "Arcade" | "Custom";
+export type PaceStatus =
+  | "Complete"
+  | "GuaranteedByChallenges"
+  | "OnPace"
+  | "Tight"
+  | "Behind";
+
+export interface BattlePassPlan {
+  current_tier: number;
+  current_tier_xp: number;
+  target_tier: number;
+  days_remaining: number;
+  tier_skips: number;
+  dailies_completed_today: number;
+  planned_dailies_per_day: number;
+  include_first_win_daily: boolean;
+  weeklies_available_this_week: number;
+  weeklies_completed_this_week: number;
+  weeklies_planned_left_this_week: number;
+  weekly_milestone_progress: number;
+  future_weekly_resets: number;
+  planned_weeklies_per_future_week: number;
+  seasonal_challenges_xp: number;
+  event_rewards_xp: number;
+  other_bonus_xp: number;
+  mode_preset: MatchModePreset;
+  base_match_xp: number;
+  avg_match_minutes: number;
+  win_rate_pct: number;
+  premium_bp_bonus: boolean;
+  group_bonus: boolean;
+  game_pass_bonus: boolean;
+  consecutive_match_bonus: boolean;
+  double_xp_share_pct: number;
+  planned_games_per_day: number;
+}
+
+export interface XpSourceBreakdown {
+  total_xp_needed: number;
+  tier_skip_xp: number;
+  today_daily_xp: number;
+  future_daily_xp: number;
+  first_win_xp: number;
+  this_week_challenge_xp: number;
+  future_week_challenge_xp: number;
+  weekly_milestones_triggered: number;
+  weekly_milestone_xp: number;
+  seasonal_and_event_xp: number;
+  total_guaranteed_xp: number;
+  match_xp_needed: number;
+  surplus_xp: number;
+}
+
+export interface TierMilestoneProjection {
+  tier: number;
+  label: string;
+  xp_needed_from_now: number;
+  match_xp_needed: number;
+  games_needed: number;
+  estimated_hours: number;
+}
+
+export interface WhatIfScenario {
+  id: string;
+  label: string;
+  games_needed: number;
+  games_saved: number;
+  hours_needed: number;
+  hours_saved: number;
+  effective_xp_per_match: number;
+}
+
+export interface BattlePassReport {
+  pace_status: PaceStatus;
+  xp: XpSourceBreakdown;
+  match_xp_multiplier: number;
+  effective_xp_per_match: number;
+  games_needed_total: number;
+  games_per_day: number;
+  games_per_week: number;
+  estimated_hours_total: number;
+  estimated_minutes_per_day: number;
+  projected_final_tier: number;
+  projected_final_tier_xp: number;
+  milestones: TierMilestoneProjection[];
+  scenarios: WhatIfScenario[];
+}
+
+export const DEFAULT_BATTLE_PASS_PLAN: BattlePassPlan = {
+  current_tier: 1,
+  current_tier_xp: 0,
+  target_tier: 80,
+  days_remaining: 42,
+  tier_skips: 0,
+  dailies_completed_today: 0,
+  planned_dailies_per_day: 3,
+  include_first_win_daily: true,
+  weeklies_available_this_week: 11,
+  weeklies_completed_this_week: 0,
+  weeklies_planned_left_this_week: 6,
+  weekly_milestone_progress: 0,
+  future_weekly_resets: 5,
+  planned_weeklies_per_future_week: 6,
+  seasonal_challenges_xp: 15000,
+  event_rewards_xp: 10000,
+  other_bonus_xp: 0,
+  mode_preset: "QuickPlay",
+  base_match_xp: 1150,
+  avg_match_minutes: 9,
+  win_rate_pct: 50,
+  premium_bp_bonus: true,
+  group_bonus: false,
+  game_pass_bonus: false,
+  consecutive_match_bonus: true,
+  double_xp_share_pct: 0,
+  planned_games_per_day: 3,
+};
 
 export interface BootstrapState {
   synced: boolean;

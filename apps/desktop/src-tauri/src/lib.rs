@@ -9,6 +9,7 @@ use owsim_analytics::{
     optimize_full_comp, optimize_team_perks, recommend_counter_swaps, run_meta_tournament,
     search_perk_handbook,
 };
+use owsim_battlepass::{BattlePassPlan, BattlePassReport, calculate_battle_pass};
 use owsim_cache::WorkspaceState;
 use owsim_ingest::{SyncProgress, sync_official_dataset};
 use owsim_sim::{BenchmarkResult, calibrate_all_buckets, run_throughput_benchmark};
@@ -213,6 +214,11 @@ fn import_snapshot_json(
     state.import_portable_json(&json_text).map_err(to_ipc_err)
 }
 
+#[tauri::command]
+fn calculate_battle_pass_cmd(plan: BattlePassPlan) -> Result<BattlePassReport, String> {
+    calculate_battle_pass(&plan).map_err(|err| err.to_string())
+}
+
 /// Launches the OW/SIM Tauri v2 desktop application.
 pub fn run() {
     tracing_subscriber::fmt()
@@ -242,6 +248,7 @@ pub fn run() {
             run_benchmark_cmd,
             export_snapshot_json,
             import_snapshot_json,
+            calculate_battle_pass_cmd,
         ]);
 
     if let Err(err) = builder.run(tauri::generate_context!()) {

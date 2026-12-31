@@ -14,6 +14,7 @@ parallel = ["owsim-sim/parallel", "owsim-analytics/parallel"]
 [dependencies]
 chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
 owsim-analytics = { workspace = true, default-features = false }
+owsim-battlepass.workspace = true
 owsim-domain.workspace = true
 owsim-sim = { workspace = true, default-features = false }
 serde.workspace = true

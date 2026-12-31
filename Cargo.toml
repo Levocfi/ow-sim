@@ -5,6 +5,7 @@ members = [
     "crates/owsim-ingest",
     "crates/owsim-sim",
     "crates/owsim-analytics",
+    "crates/owsim-battlepass",
     "crates/owsim-cache",
     "crates/owsim-wasm",
     "crates/owsim-cli",
@@ -43,4 +44,5 @@ owsim-domain = { path = "crates/owsim-domain" }
 owsim-ingest = { path = "crates/owsim-ingest" }
 owsim-sim = { path = "crates/owsim-sim" }
 owsim-analytics = { path = "crates/owsim-analytics" }
+owsim-battlepass = { path = "crates/owsim-battlepass" }
 owsim-cache = { path = "crates/owsim-cache" }

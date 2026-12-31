@@ -4,6 +4,7 @@ use std::path::Path;
 
 use chrono::Utc;
 use owsim_analytics::MetaTournamentResult;
+use owsim_battlepass::BattlePassPlan;
 use owsim_domain::{
     HeroPerkSelection, OfficialDataset, OverrideSet, Queue, RankTier, Region, TeamRoster,
     TelemetryBucketKey,
@@ -44,6 +45,8 @@ pub struct WorkspaceState {
     pub auto_ban_top_4: bool,
     pub overrides: OverrideSet,
     pub theme: String,
+    #[serde(default)]
+    pub battle_pass: BattlePassPlan,
 }
 
 impl Default for WorkspaceState {
@@ -79,6 +82,7 @@ impl Default for WorkspaceState {
             auto_ban_top_4: false,
             overrides: OverrideSet::default(),
             theme: "dark".to_string(),
+            battle_pass: BattlePassPlan::default(),
         }
     }
 }

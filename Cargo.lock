@@ -2295,11 +2295,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "owsim-battlepass"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "thiserror 2.0.27",
+]
+
+[[package]]
 name = "owsim-cache"
 version = "0.1.0"
 dependencies = [
  "chrono",
  "owsim-analytics",
+ "owsim-battlepass",
  "owsim-domain",
  "owsim-sim",
  "serde",
@@ -2326,6 +2335,7 @@ name = "owsim-desktop"
 version = "0.1.0"
 dependencies = [
  "owsim-analytics",
+ "owsim-battlepass",
  "owsim-cache",
  "owsim-domain",
  "owsim-ingest",
@@ -2383,6 +2393,7 @@ name = "owsim-wasm"
 version = "0.1.0"
 dependencies = [
  "owsim-analytics",
+ "owsim-battlepass",
  "owsim-cache",
  "owsim-domain",
  "owsim-sim",

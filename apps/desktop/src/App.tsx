@@ -3,6 +3,7 @@ import { Button, ProgressBar, Theme } from "@astryxdesign/core";
 import { neutralTheme } from "@astryxdesign/theme-neutral";
 import { api, isTauriRuntime } from "./api";
 import { BalanceTab } from "./components/BalanceTab";
+import { BattlePassTab } from "./components/BattlePassTab";
 import { MatchupTab } from "./components/MatchupTab";
 import { PerksTab } from "./components/PerksTab";
 import { RosterPanel } from "./components/RosterPanel";
@@ -25,9 +26,15 @@ import type {
   TeamRoster,
   WorkspaceState,
 } from "./types";
-import { ALL_REGIONS, ALL_TIERS, defaultMetaPerks, fmtPct } from "./types";
+import {
+  ALL_REGIONS,
+  ALL_TIERS,
+  DEFAULT_BATTLE_PASS_PLAN,
+  defaultMetaPerks,
+  fmtPct,
+} from "./types";
 
-type ActiveTab = "matchup" | "swaps" | "perks" | "tournament" | "balance";
+type ActiveTab = "matchup" | "swaps" | "perks" | "tournament" | "balance" | "battlepass";
 
 export function App() {
   const [bootstrap, setBootstrap] = useState<BootstrapState | null>(null);
@@ -556,6 +563,7 @@ export function App() {
                     ["perks", "Perks & Handbook"],
                     ["tournament", "Meta Tournament"],
                     ["balance", overrideCount > 0 ? `Balance Lab (${overrideCount})` : "Balance Lab"],
+                    ["battlepass", "Battle Pass"],
                   ] as [ActiveTab, string][]
                 ).map(([key, label]) => (
                   <button
@@ -656,6 +664,13 @@ export function App() {
                     heroes={dataset.heroes}
                     overrides={workspace.overrides}
                     onChangeOverrides={(overrides) => persistWorkspace({ ...workspace, overrides })}
+                  />
+                )}
+
+                {tab === "battlepass" && (
+                  <BattlePassTab
+                    plan={workspace.battle_pass ?? DEFAULT_BATTLE_PASS_PLAN}
+                    onChangePlan={(battle_pass) => persistWorkspace({ ...workspace, battle_pass })}
                   />
                 )}
               </div>

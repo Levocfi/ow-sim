@@ -12,6 +12,7 @@ tauri-build.workspace = true
 
 [dependencies]
 owsim-analytics.workspace = true
+owsim-battlepass.workspace = true
 owsim-cache.workspace = true
 owsim-domain.workspace = true
 owsim-ingest.workspace = true

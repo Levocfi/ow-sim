@@ -11,7 +11,8 @@ type WorkerRequest =
   | { id: number; op: "optimize_perks"; requestJson: string }
   | { id: number; op: "search_perk_handbook"; filterJson: string }
   | { id: number; op: "run_tournament"; forceRecompute: boolean; trialsPerPair: number }
-  | { id: number; op: "run_benchmark"; trials: number };
+  | { id: number; op: "run_benchmark"; trials: number }
+  | { id: number; op: "calculate_battle_pass"; planJson: string };
 
 let simPromise: Promise<OwSimWasm> | null = null;
 
@@ -60,6 +61,9 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
         break;
       case "run_benchmark":
         result = sim.run_benchmark(msg.trials);
+        break;
+      case "calculate_battle_pass":
+        result = sim.calculate_battle_pass(msg.planJson);
         break;
     }
     self.postMessage({ id: msg.id, ok: true, result });

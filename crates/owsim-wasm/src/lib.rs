@@ -3,6 +3,7 @@ use owsim_analytics::{
     analyze_matchup, optimize_full_comp, optimize_team_perks, recommend_counter_swaps,
     run_meta_tournament, search_perk_handbook,
 };
+use owsim_battlepass::{BattlePassPlan, calculate_battle_pass};
 use owsim_cache::{PortableSnapshot, SnapshotCache, WorkspaceState};
 use owsim_domain::{MetaComp, OfficialDataset, curated_meta_comps};
 use owsim_sim::{CompiledEngine, run_throughput_benchmark};
@@ -21,6 +22,8 @@ pub enum WasmError {
     Sim(#[from] owsim_sim::SimError),
     #[error(transparent)]
     Analytics(#[from] owsim_analytics::AnalyticsError),
+    #[error(transparent)]
+    BattlePass(#[from] owsim_battlepass::BattlePassError),
     #[error(transparent)]
     Domain(#[from] owsim_domain::DomainError),
     #[error("JSON error: {0}")]
@@ -189,6 +192,13 @@ impl WasmCore {
         Ok(serde_json::to_string(&result)?)
     }
 
+    /// Calculates games, XP breakdown, milestones, and what-if scenarios for a Battle Pass plan.
+    pub fn calculate_battle_pass_json(&self, plan_json: &str) -> Result<String, WasmError> {
+        let plan: BattlePassPlan = serde_json::from_str(plan_json)?;
+        let report = calculate_battle_pass(&plan)?;
+        Ok(serde_json::to_string(&report)?)
+    }
+
     fn require_ready(&self) -> Result<(&OfficialDataset, &CompiledEngine), WasmError> {
         let Some(dataset) = self.cache.dataset.as_ref() else {
             return Err(WasmError::NotSynced);
@@ -307,6 +317,12 @@ impl OwSimWasm {
 
     pub fn run_benchmark(&self, trials: u32) -> Result<String, JsValue> {
         self.core.run_benchmark_json(trials).map_err(to_js_err)
+    }
+
+    pub fn calculate_battle_pass(&self, plan_json: &str) -> Result<String, JsValue> {
+        self.core
+            .calculate_battle_pass_json(plan_json)
+            .map_err(to_js_err)
     }
 }
 

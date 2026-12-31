@@ -1,6 +1,8 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type {
+  BattlePassPlan,
+  BattlePassReport,
   BenchmarkResult,
   BootstrapState,
   CounterSwapRecommendation,
@@ -296,5 +298,16 @@ export const api = {
     const json = await callWorker({ op: "import_snapshot_json", jsonText });
     await saveStoredSnapshot(jsonText);
     return JSON.parse(json) as BootstrapState;
+  },
+
+  calculateBattlePass: async (plan: BattlePassPlan): Promise<BattlePassReport> => {
+    if (isTauri()) {
+      return invoke<BattlePassReport>("calculate_battle_pass_cmd", { plan });
+    }
+    const json = await callWorker({
+      op: "calculate_battle_pass",
+      planJson: JSON.stringify(plan),
+    });
+    return JSON.parse(json) as BattlePassReport;
   },
 };
